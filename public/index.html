@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Builder</title>
+  <title>Resume Builder - Professional Resume Creator</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/resume.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
@@ -13,26 +16,88 @@
     <header>
       <h1>Resume Builder</h1>
       <div class="actions">
-        <button id="exportPDF" class="btn">Export as PDF</button>
-        <button id="exportDOCX" class="btn">Export as DOCX</button>
+        <button id="exportPDF" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          Export as PDF
+        </button>
+        <button id="exportDOCX" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          Export as DOCX
+        </button>
       </div>
     </header>
 
     <main>
       <div class="editor-container">
-        <div class="sidebar">
-          <div class="section-nav">
-            <button class="section-btn active" data-section="personal">Personal Info</button>
-            <button class="section-btn" data-section="summary">Summary</button>
-            <button class="section-btn" data-section="experience">Experience</button>
-            <button class="section-btn" data-section="education">Education</button>
-            <button class="section-btn" data-section="skills">Skills</button>
-            <button class="section-btn" data-section="projects">Projects</button>
-            <button class="section-btn" data-section="languages">Languages</button>
-          </div>
-        </div>
+        <aside class="sidebar">
+          <nav class="section-nav">
+            <button class="section-btn active" data-section="personal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Personal Info
+            </button>
+            <button class="section-btn" data-section="summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10,9 9,9 8,9"></polyline>
+              </svg>
+              Summary
+            </button>
+            <button class="section-btn" data-section="experience">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              Experience
+            </button>
+            <button class="section-btn" data-section="education">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Education
+            </button>
+            <button class="section-btn" data-section="skills">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+              </svg>
+              Skills
+            </button>
+            <button class="section-btn" data-section="projects">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2,17 12,22 22,17"></polyline>
+                <polyline points="2,12 12,17 22,12"></polyline>
+              </svg>
+              Projects
+            </button>
+            <button class="section-btn" data-section="languages">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M2 12a10 10 0 0 1 20 0M2 12a10 10 0 0 0 20 0"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              Languages
+            </button>
+          </nav>
+        </aside>
 
-        <div class="form-container">
+        <section class="form-container">
           <!-- Personal Info Section -->
           <div class="form-section active" id="personal-section">
             <h2>Personal Information</h2>
@@ -77,7 +142,13 @@
             <div id="experience-items">
               <!-- Experience items will be added here -->
             </div>
-            <button id="add-experience" class="btn-add">+ Add Experience</button>
+            <button id="add-experience" class="btn-add">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Experience
+            </button>
           </div>
 
           <!-- Education Section -->
@@ -86,7 +157,13 @@
             <div id="education-items">
               <!-- Education items will be added here -->
             </div>
-            <button id="add-education" class="btn-add">+ Add Education</button>
+            <button id="add-education" class="btn-add">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Education
+            </button>
           </div>
 
           <!-- Skills Section -->
@@ -107,7 +184,13 @@
             <div id="project-items">
               <!-- Project items will be added here -->
             </div>
-            <button id="add-project" class="btn-add">+ Add Project</button>
+            <button id="add-project" class="btn-add">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Project
+            </button>
           </div>
 
           <!-- Languages Section -->
@@ -116,11 +199,17 @@
             <div id="language-items">
               <!-- Language items will be added here -->
             </div>
-            <button id="add-language" class="btn-add">+ Add Language</button>
+            <button id="add-language" class="btn-add">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Language
+            </button>
           </div>
-        </div>
+        </section>
 
-        <div class="preview-container">
+        <aside class="preview-container">
           <div id="resume-preview" class="resume">
             <!-- Resume preview will be rendered here -->
             <div class="resume-header">
@@ -183,7 +272,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </main>
   </div>
@@ -217,7 +306,13 @@
         <label>Description</label>
         <textarea class="description-input" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea>
       </div>
-      <button class="btn-remove">Remove</button>
+      <button class="btn-remove">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3,6 5,6 21,6"></polyline>
+          <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+        </svg>
+        Remove
+      </button>
     </div>
   </template>
 
@@ -249,7 +344,13 @@
         <label>Description (Optional)</label>
         <textarea class="edu-description-input" rows="3" placeholder="Additional information about your studies..."></textarea>
       </div>
-      <button class="btn-remove">Remove</button>
+      <button class="btn-remove">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3,6 5,6 21,6"></polyline>
+          <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+        </svg>
+        Remove
+      </button>
     </div>
   </template>
 
@@ -271,7 +372,13 @@
         <label>Link (Optional)</label>
         <input type="url" class="project-link-input" placeholder="https://...">
       </div>
-      <button class="btn-remove">Remove</button>
+      <button class="btn-remove">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3,6 5,6 21,6"></polyline>
+          <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+        </svg>
+        Remove
+      </button>
     </div>
   </template>
 
@@ -291,7 +398,13 @@
           <option value="Basic">Basic</option>
         </select>
       </div>
-      <button class="btn-remove">Remove</button>
+      <button class="btn-remove">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3,6 5,6 21,6"></polyline>
+          <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+        </svg>
+        Remove
+      </button>
     </div>
   </template>
 
